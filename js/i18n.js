@@ -1,3 +1,9 @@
+/**
+ * [INPUT]: 语言参数、本地偏好、双语字典和浏览器时钟。
+ * [OUTPUT]: 界面译文和动态版权年份。
+ * [POS]: LionCC 共用的语言切换脚本。
+ * [PROTOCOL]: Update this header on change, then check AGENTS.md
+ */
 // 轻量 i18n 运行时：扫描 [data-i18n] 替换文本，支持 ?lang= 与 localStorage
 // 字典位置：js/i18n/{zh,en}.json，缺 key 自动 fallback 到默认语言（zh）
 (function () {
@@ -36,9 +42,14 @@
 
     function t(key) {
         const cur = dicts[currentLang] && dicts[currentLang][key];
-        if (cur) return cur;
         const fallback = dicts[DEFAULT_LANG] && dicts[DEFAULT_LANG][key];
-        return fallback || key;
+        const value = cur || fallback;
+        if (key === 'footer.copyright') {
+            const year = new Date().getFullYear();
+            const years = year > 2025 ? `2025-${year}` : '2025';
+            return (value || '© {years} LIONCC.AI 版权所有').replace('{years}', years);
+        }
+        return value || key;
     }
 
     function applyTranslations(root) {
