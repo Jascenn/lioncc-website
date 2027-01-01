@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Update the copyright year automatically on the homepage, privacy policy and terms in both languages.
+
 ### Added
 
 - Add a PolyForm Noncommercial 1.0.0 source license.
